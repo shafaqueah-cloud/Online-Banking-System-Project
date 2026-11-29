@@ -5,7 +5,7 @@ This is a console based application which gives access to do all kind of banking
 
 ## Requirements
 
-- Java 21
+- Java 25 (LTS)
 - Maven
 - MySQL with a database named `banking_system` and the `User` and `Accounts` tables expected by the application
 
