@@ -1,29 +1,69 @@
 # Banking Management System
-# Introduction
 
-This is a console based application which gives access to do all kind of banking operations. JDBC has been used to develop this system which includes JDBC Driver, Connections, DAO implementations and exception handling. MySQL has been used for database.
+## Introduction
 
-## Requirements
-
-- Java 25 (LTS)
-- Maven
-- MySQL with a database named `banking_system` and the `User` and `Accounts` tables expected by the application
-
-## Configure and run
-
-The default database connection is `jdbc:mysql://localhost:3306/banking_system`, user `root`. Set `BANK_DB_URL`, `BANK_DB_USER`, and `BANK_DB_PASSWORD` to override those connection settings. For example, in a shell:
-
-```sh
-export BANK_DB_USER=root
-export BANK_DB_PASSWORD='your-mysql-password'
-mvn compile exec:java -Dexec.mainClass=BankingManagementSystem.BankingApp
-```
-
-The MySQL Connector/J dependency is managed by Maven. You can also open the project in IntelliJ and run `BankingManagementSystem.BankingApp`.
+This is a web-based application for performing core banking operations. Java Servlets, JSP, JDBC, MySQL and Apache Maven are used for building this application and it is designed to run on Apache Tomcat 10 (Jakarta EE). This application provides secure user authentication, session management and core banking operations through a clean web interface.
 
 ## Features
+- User Authentication: Secure user registration and login handled via AuthServlet.
+- Session Management & Access Control:
+   * Protected dashboard access using AuthFilter to prevent unauthorized access and browser back-button caching.
+   * Safe session invalidation via LogoutServlet and a 15-minute session timeout configured in web.xml.
+- Banking Operations: Deposit, withdraw, money transfer, and balance inquiry handled through TransactionServlet and BankingDAO.
+- Database Integration: MySQL database connectivity managed via DBConnection using JDBC and PreparedStatement.
+- Servlet Lifecycle: Explicit lifecycle handling (init(), doGet()/doPost(), destroy()) implemented across servlets.
 
-- Sign up and sign in
-- Open an account with an initial deposit
-- Deposit, withdraw, and transfer funds
-- View the balance after PIN verification
+## Tech Stack
+
+- Backend: Java (JDK), Jakarta Servlets, JSP, JDBC
+- Frontend: HTML, CSS, JSP (index.jsp, dashboard.jsp)
+- Database: MySQL
+- Build Tool: Apache Maven
+- Web Server: Apache Tomcat 10.x
+
+## Structure
+```text
+ Online-Banking-System-Project-main/
+ ├── pom.xml
+ ├── README.md
+ └── src/
+    └── main/
+        ├── schema.sql
+        ├── java/
+        │   └── BankingManagementSystem/
+        │       ├── dao/
+        │       │   └── BankingDAO.java
+        │       ├── servlet/
+        │       │   ├── AuthFilter.java
+        │       │   ├── AuthServlet.java
+        │       │   ├── LogoutServlet.java
+        │       │   └── TransactionServlet.java
+        │       └── util/
+        │           └── DBConnection.java
+        └── webapp/
+            ├── WEB-INF/
+            │   └── web.xml
+            ├── index.jsp
+            └── dashboard.jsp
+```
+            
+## Setup & Installation
+1. Database setup :
+  - Open MySQL Workbench or MySQL Command Line Client.
+  - Run src/main/schema.sql to create the banking_system database and its tables.
+2. Configure Database Credentials :
+  - Open src/main/java/BankingManagementSystem/util/DBConnection.java.
+  - Update the MySQL URL, username, and password to match your local MySQL installation.
+3. Build the Project :
+  - Open a terminal in the project root directory and run:
+    mvn clean package
+  - This generates the .war file inside the target/ folder.
+4. Deploy & Run on Apache Tomcat 10 :
+  - Copy `target/OnlineBankingSystem.war` into your Tomcat 10 `webapps/` folder (or run it directly via VS Code's Community
+    Server Connectors).
+  - Start Tomcat (`bin/startup.bat` on Windows) and open `http://localhost:8080/OnlineBankingSystem/` in your browser.
+    
+
+
+
+
