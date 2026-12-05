@@ -7,7 +7,7 @@ import java.sql.SQLException;
 public class DBConnection {
     private static final String URL = "jdbc:mysql://localhost:3306/banking_system";
     private static final String USER = "root";
-    private static final String PASSWORD = "your_mysql_password"; // Change this
+    private static final String PASSWORD = "P1o2i3@#"; // Change this
 
     public static Connection getConnection() throws SQLException {
         try {

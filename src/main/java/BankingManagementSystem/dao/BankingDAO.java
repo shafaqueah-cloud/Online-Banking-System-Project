@@ -8,7 +8,7 @@ import java.util.List;
 public class BankingDAO {
 
     public boolean registerUser(String fullName, String email, String password, double initialDeposit, String pin) {
-        String userSql = "INSERT INTO user(full_name, email, password) VALUES (?, ?, ?)";
+        String userSql = "INSERT INTO users(full_name, email, password) VALUES (?, ?, ?)";
         String accSql = "INSERT INTO accounts(account_number, full_name, email, balance, security_pin) VALUES (?, ?, ?, ?, ?)";
         long accNumber = generateAccountNumber();
 
@@ -44,7 +44,7 @@ public class BankingDAO {
     }
 
     public Long authenticateUser(String email, String password) {
-        String sql = "SELECT a.account_number FROM user u JOIN accounts a ON u.email = a.email WHERE u.email = ? AND u.password = ?";
+        String sql = "SELECT a.account_number FROM users u JOIN accounts a ON u.email = a.email WHERE u.email = ? AND u.password = ?";
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, email);
