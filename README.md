@@ -51,13 +51,16 @@ This is a web-based application for performing core banking operations. Java Ser
 **1. Database setup :**
   - Open MySQL Workbench or MySQL Command Line Client.
   - Run src/main/schema.sql to create the banking_system database and its tables.
+
 **2. Configure Database Credentials :**
   - Open src/main/java/BankingManagementSystem/util/DBConnection.java.
   - Update the MySQL URL, username, and password to match your local MySQL installation.
+
 **3. Build the Project :**
   - Open a terminal in the project root directory and run:
     mvn clean package
   - This generates the .war file inside the target/ folder.
+
 **4. Deploy & Run on Apache Tomcat 10 :**
   - Copy `target/OnlineBankingSystem.war` into your Tomcat 10 `webapps/` folder (or run it directly via VS Code's Community
     Server Connectors).
